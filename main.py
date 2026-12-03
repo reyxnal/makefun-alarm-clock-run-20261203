@@ -1,20 +1,35 @@
-"""Entry program for make.fun contest u-adzinsyariif-the-alarm-clock-s-funniest-excuse-e9b5f0b3."""
+"""Entry program for make.fun's Alarm Clock's Funniest Excuse bounty.
+
+Writes one excuse spoken by an alarm clock to /output/entry.txt.
+The sealed gate requires UTF-8 text of 1 to 100 characters.
+"""
 
 import os
 import sys
 
-ENTRY = 'I rang twice; you promoted snooze to manager, so I took the morning off.'
+SETUP = "I rang twice"
+TWIST = "you promoted snooze to manager, so I took the morning off."
+EXCUSE = f"{SETUP}; {TWIST}"
 CAP = 100
 
 
+def validate(text: str) -> str | None:
+    if not 1 <= len(text) <= CAP:
+        return f"excuse length {len(text)} outside 1..{CAP}"
+    if "\n" in text or not text.strip():
+        return "excuse must be one non-empty line"
+    return None
+
+
 def main() -> int:
-    if not 1 <= len(ENTRY) <= CAP or not ENTRY.strip():
-        print("entry breaks the sealed gate", file=sys.stderr)
+    problem = validate(EXCUSE)
+    if problem is not None:
+        print(problem, file=sys.stderr)
         return 1
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(EXCUSE + "\n")
     return 0
 
 
