@@ -8,6 +8,7 @@ import os
 import sys
 
 SETUP = "I rang twice"
+# The twist: snooze gets promoted, so the clock clocks out.
 TWIST = "you promoted snooze to manager, so I took the morning off."
 EXCUSE = f"{SETUP}; {TWIST}"
 CAP = 100
